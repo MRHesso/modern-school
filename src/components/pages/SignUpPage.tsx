@@ -71,7 +71,7 @@ export const SignUpPage = () => {
       })
     );
 
-    navigate("/");
+    navigate("/learn");
   };
 
   const passwordRequirements = [
