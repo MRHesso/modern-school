@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, Globe } from "lucide-react";
@@ -27,6 +27,7 @@ export const Navbar = () => {
             <img
               className="w-auto h-[100px]"
               src="/src/images/ai-solution.png"
+              alt="AI Solution"
             />
           </Link>
 
