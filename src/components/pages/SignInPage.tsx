@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,9 +14,17 @@ type FormData = {
   remember: boolean;
 };
 
+type StoredUser = {
+  name?: string;
+  email: string;
+  password?: string;
+};
+
 export const SignInPage = () => {
   const { t } = useLanguage();
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -25,7 +33,34 @@ export const SignInPage = () => {
   } = useForm<FormData>();
 
   const onSubmit = (data: FormData) => {
-    console.log("Sign in:", data);
+    setAuthError(null);
+
+    const rawUsers = localStorage.getItem("registeredUsers");
+    const users: StoredUser[] = rawUsers ? JSON.parse(rawUsers) : [];
+
+    const matchedUser = users.find(
+      (u) => u.email.toLowerCase() === data.email.trim().toLowerCase()
+    );
+
+    if (matchedUser && matchedUser.password && matchedUser.password !== data.password) {
+      setAuthError("Неверный пароль");
+      return;
+    }
+
+    const sessionUser = {
+      name: matchedUser?.name || data.email.split("@")[0],
+      email: data.email.trim(),
+      remember: data.remember,
+    };
+
+    if (data.remember) {
+      localStorage.setItem("currentUser", JSON.stringify(sessionUser));
+    } else {
+      sessionStorage.setItem("currentUser", JSON.stringify(sessionUser));
+      localStorage.setItem("currentUser", JSON.stringify(sessionUser));
+    }
+
+    navigate("/");
   };
 
   return (
@@ -47,6 +82,12 @@ export const SignInPage = () => {
 
         <Card className="bg-white/5 border-white/10 p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            {authError && (
+              <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400">
+                {authError}
+              </div>
+            )}
+
             <div>
               <Label htmlFor="email" className="text-white text-sm font-medium">
                 {t("signin.email")}
