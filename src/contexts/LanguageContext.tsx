@@ -117,6 +117,18 @@ const translations = {
     // Common
     'common.and': 'и',
     'common.or': 'или',
+    // Russian learning page
+    'learn.badge': 'Уроки русского языка',
+    'learn.title': 'Пространство изучения русского языка',
+    'learn.progress': 'Изучено карточек',
+    'learn.of': 'из',
+    'learn.reset': 'Сбросить прогресс',
+    'learn.card': 'Карточка',
+    'learn.saved': 'Выучено',
+    'learn.markDone': 'Отметить как выученное',
+    'learn.unmarkDone': 'Снять отметку',
+    'learn.prev': 'Назад',
+    'learn.next': 'Далее',
   },
   en: {
     // Navigation
@@ -226,6 +238,18 @@ const translations = {
     // Common
     'common.and': 'and',
     'common.or': 'or',
+    // Russian learning page
+    'learn.badge': 'Russian Language Lessons',
+    'learn.title': 'Russian Language Learning Space',
+    'learn.progress': 'Cards completed',
+    'learn.of': 'of',
+    'learn.reset': 'Reset progress',
+    'learn.card': 'Card',
+    'learn.saved': 'Completed',
+    'learn.markDone': 'Mark as completed',
+    'learn.unmarkDone': 'Unmark completed',
+    'learn.prev': 'Previous',
+    'learn.next': 'Next',
   }
 };
 
