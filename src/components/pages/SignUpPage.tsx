@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,9 +15,17 @@ type FormData = {
   terms: boolean;
 };
 
+type StoredUser = {
+  name: string;
+  email: string;
+  password: string;
+};
+
 export const SignUpPage = () => {
   const { t } = useLanguage();
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [signupError, setSignupError] = useState<string | null>(null);
 
   const {
     register,
@@ -28,7 +36,42 @@ export const SignUpPage = () => {
   const password = watch("password", "");
 
   const onSubmit = (data: FormData) => {
-    console.log("Sign up:", data);
+    setSignupError(null);
+
+    const normalizedEmail = data.email.trim().toLowerCase();
+    const rawUsers = localStorage.getItem("registeredUsers");
+    const users: StoredUser[] = rawUsers ? JSON.parse(rawUsers) : [];
+
+    const alreadyExists = users.some(
+      (u) => u.email.toLowerCase() === normalizedEmail
+    );
+
+    if (alreadyExists) {
+      setSignupError("Этот email уже зарегистрирован");
+      return;
+    }
+
+    const newUser: StoredUser = {
+      name: data.name.trim(),
+      email: data.email.trim(),
+      password: data.password,
+    };
+
+    localStorage.setItem(
+      "registeredUsers",
+      JSON.stringify([...users, newUser])
+    );
+
+    localStorage.setItem(
+      "currentUser",
+      JSON.stringify({
+        name: newUser.name,
+        email: newUser.email,
+        remember: true,
+      })
+    );
+
+    navigate("/");
   };
 
   const passwordRequirements = [
@@ -56,6 +99,12 @@ export const SignUpPage = () => {
 
         <Card className="bg-white/5 border-white/10 p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            {signupError && (
+              <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400">
+                {signupError}
+              </div>
+            )}
+
             {/* الاسم */}
             <div>
               <Label htmlFor="name" className="text-white text-sm font-medium">
