@@ -17,7 +17,7 @@ const translations = {
     'nav.signin': 'Войти',
     'nav.signup': 'Регистрация',
     'nav.start': 'Начать',
-    
+
     // Homepage
     'home.hero.title': 'Создавай за выходные, масштабируйся до миллионов',
     'home.hero.subtitle': 'Полнофункциональная платформа для создания современных приложений. От идеи до production за считанные часы, а не недели.',
@@ -43,7 +43,7 @@ const translations = {
     'home.cta.title': 'Готовы начать?',
     'home.cta.subtitle': 'Присоединяйтесь к тысячам разработчиков, которые уже создают с нашей платформой',
     'home.cta.button': 'Создать аккаунт бесплатно',
-    
+
     // About page
     'about.title': 'О нас',
     'about.subtitle': 'Мы создаём инструменты, которые помогают разработчикам воплощать идеи в жизнь быстрее и эффективнее. Наша миссия — сделать разработку доступной каждому.',
@@ -65,7 +65,7 @@ const translations = {
     'about.stats.projects': 'Проектов',
     'about.stats.countries': 'Стран',
     'about.stats.support': 'Поддержка',
-    
+
     // Sign in page
     'signin.title': 'Войти',
     'signin.subtitle': 'Добро пожаловать обратно! Войдите в ваш аккаунт',
@@ -79,7 +79,7 @@ const translations = {
     'signin.terms': 'Нажимая "Войти", вы соглашаетесь с нашими',
     'signin.terms.link': 'Условиями использования',
     'signin.privacy.link': 'Политикой конфиденциальности',
-    
+
     // Sign up page
     'signup.title': 'Регистрация',
     'signup.subtitle': 'Создайте аккаунт и начните строить будущее',
@@ -97,7 +97,7 @@ const translations = {
     'signup.password.min': 'Минимум 8 символов',
     'signup.password.upper': 'Заглавная буква',
     'signup.password.number': 'Цифра',
-    
+
     // Footer
     'footer.product': 'Продукт',
     'footer.company': 'Компания',
@@ -113,22 +113,11 @@ const translations = {
     'footer.copyright': 'Все права защищены.',
     'footer.privacy': 'Политика конфиденциальности',
     'footer.terms': 'Условия использования',
-    
+
     // Common
     'common.and': 'и',
     'common.or': 'или',
-    // Russian learning page
-    'learn.badge': 'Уроки русского языка',
-    'learn.title': 'Пространство изучения русского языка',
-    'learn.progress': 'Изучено карточек',
-    'learn.of': 'из',
-    'learn.reset': 'Сбросить прогресс',
-    'learn.card': 'Карточка',
-    'learn.saved': 'Выучено',
-    'learn.markDone': 'Отметить как выученное',
-    'learn.unmarkDone': 'Снять отметку',
-    'learn.prev': 'Назад',
-    'learn.next': 'Далее',
+
     // Russian learning path (Duolingo style)
     'learn.badge': 'Интерактивный курс',
     'learn.title': 'Путь изучения русского языка',
@@ -164,7 +153,7 @@ const translations = {
     'nav.signin': 'Sign In',
     'nav.signup': 'Sign Up',
     'nav.start': 'Get Started',
-    
+
     // Homepage
     'home.hero.title': 'Build in a weekend, scale to millions',
     'home.hero.subtitle': 'A complete platform for building modern applications. From idea to production in hours, not weeks.',
@@ -190,7 +179,7 @@ const translations = {
     'home.cta.title': 'Ready to get started?',
     'home.cta.subtitle': 'Join thousands of developers who are already building with our platform',
     'home.cta.button': 'Create Free Account',
-    
+
     // About page
     'about.title': 'About Us',
     'about.subtitle': 'We create tools that help developers bring ideas to life faster and more efficiently. Our mission is to make development accessible to everyone.',
@@ -212,7 +201,7 @@ const translations = {
     'about.stats.projects': 'Projects',
     'about.stats.countries': 'Countries',
     'about.stats.support': 'Support',
-    
+
     // Sign in page
     'signin.title': 'Sign In',
     'signin.subtitle': 'Welcome back! Sign in to your account',
@@ -226,7 +215,7 @@ const translations = {
     'signin.terms': 'By clicking "Sign In", you agree to our',
     'signin.terms.link': 'Terms of Service',
     'signin.privacy.link': 'Privacy Policy',
-    
+
     // Sign up page
     'signup.title': 'Sign Up',
     'signup.subtitle': 'Create an account and start building the future',
@@ -244,7 +233,7 @@ const translations = {
     'signup.password.min': 'Minimum 8 characters',
     'signup.password.upper': 'Uppercase letter',
     'signup.password.number': 'Number',
-    
+
     // Footer
     'footer.product': 'Product',
     'footer.company': 'Company',
@@ -260,22 +249,11 @@ const translations = {
     'footer.copyright': 'All rights reserved.',
     'footer.privacy': 'Privacy Policy',
     'footer.terms': 'Terms of Service',
-    
+
     // Common
     'common.and': 'and',
     'common.or': 'or',
-    // Russian learning page
-    'learn.badge': 'Russian Language Lessons',
-    'learn.title': 'Russian Language Learning Space',
-    'learn.progress': 'Cards completed',
-    'learn.of': 'of',
-    'learn.reset': 'Reset progress',
-    'learn.card': 'Card',
-    'learn.saved': 'Completed',
-    'learn.markDone': 'Mark as completed',
-    'learn.unmarkDone': 'Unmark completed',
-    'learn.prev': 'Previous',
-    'learn.next': 'Next',
+
     // Russian learning path (Duolingo style)
     'learn.badge': 'Interactive Course',
     'learn.title': 'Russian Learning Path',
