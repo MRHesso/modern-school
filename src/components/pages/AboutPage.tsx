@@ -1,4 +1,3 @@
-import React from 'react';
 import { Card } from '@/components/ui/card';
 import { Users, Target, Award, Heart } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
