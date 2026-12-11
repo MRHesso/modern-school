@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode } from 'react';
 
 export type Language = 'ru' | 'en';
 
@@ -231,11 +231,12 @@ const translations = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>('ru'); // Default to Russian
 
   const t = (key: string): string => {
-    return translations[language][key] || key;
+    const dictionary = translations[language] as Record<string, string>;
+    return dictionary[key] ?? key;
   };
 
   return (
