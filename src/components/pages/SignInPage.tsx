@@ -60,7 +60,7 @@ export const SignInPage = () => {
       localStorage.setItem("currentUser", JSON.stringify(sessionUser));
     }
 
-    navigate("/");
+    navigate("/learn");
   };
 
   return (
