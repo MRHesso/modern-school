@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,6 @@ export const SignUpPage = () => {
 
   const onSubmit = (data: FormData) => {
     console.log("Sign up:", data);
-    // هنا ضع منطق التسجيل
   };
 
   const passwordRequirements = [
@@ -46,6 +45,7 @@ export const SignUpPage = () => {
             <img
               className="w-auto h-[100px]"
               src="/src/images/ai-solution.png"
+              alt="AI Solution"
             />
           </Link>
           <h1 className="text-3xl font-bold text-white mb-2">
