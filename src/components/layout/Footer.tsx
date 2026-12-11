@@ -1,6 +1,4 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { Github, Twitter, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export const Footer = () => {
@@ -44,6 +42,7 @@ export const Footer = () => {
               <img
                 className="w-auto h-[100px]"
                 src="/src/images/ai-solution.png"
+                alt="AI Solution"
               />
             </Link>
             <p className="text-[#6B7280] text-sm max-w-md leading-6">
