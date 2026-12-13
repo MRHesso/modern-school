@@ -42,7 +42,11 @@ export const SignInPage = () => {
       (u) => u.email.toLowerCase() === data.email.trim().toLowerCase()
     );
 
-    if (matchedUser && matchedUser.password && matchedUser.password !== data.password) {
+    if (
+      matchedUser &&
+      matchedUser.password &&
+      matchedUser.password !== data.password
+    ) {
       setAuthError("Неверный пароль");
       return;
     }
@@ -60,7 +64,8 @@ export const SignInPage = () => {
       localStorage.setItem("currentUser", JSON.stringify(sessionUser));
     }
 
-    navigate("/learn");
+    window.dispatchEvent(new Event("auth-change"));
+    navigate("/learn", { replace: true });
   };
 
   return (
