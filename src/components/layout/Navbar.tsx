@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, Globe, LogOut } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const AUTH_KEY = "russian_learning_auth";
-
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -17,17 +15,11 @@ export const Navbar = () => {
   const { language, setLanguage, t } = useLanguage();
 
   const checkAuth = () => {
-    try {
-      const raw = localStorage.getItem(AUTH_KEY);
-      if (!raw) {
-        setIsLoggedIn(false);
-        return;
-      }
-      const parsed = JSON.parse(raw);
-      setIsLoggedIn(Boolean(parsed?.isLoggedIn));
-    } catch {
-      setIsLoggedIn(false);
-    }
+    const user =
+      localStorage.getItem("currentUser") ||
+      sessionStorage.getItem("currentUser") ||
+      localStorage.getItem("russian_learning_auth");
+    setIsLoggedIn(Boolean(user));
   };
 
   useEffect(() => {
@@ -41,7 +33,9 @@ export const Navbar = () => {
   }, [location.pathname]);
 
   const handleLogout = () => {
-    localStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem("currentUser");
+    sessionStorage.removeItem("currentUser");
+    localStorage.removeItem("russian_learning_auth");
     setIsLoggedIn(false);
     setIsDropdownOpen(false);
     setIsOpen(false);
