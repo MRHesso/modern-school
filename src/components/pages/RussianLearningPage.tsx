@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   Lock,
@@ -300,6 +301,8 @@ const STORAGE_KEY = "russian_learning_progress_v1";
 
 export const RussianLearningPage = () => {
   const { t, language } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const [completedStages, setCompletedStages] = useState<number[]>(() => {
     try {
@@ -319,6 +322,9 @@ export const RussianLearningPage = () => {
     }
   });
 
+  // Demo mode state (Stage 1 only, locked progression)
+  const [isDemoMode, setIsDemoMode] = useState(false);
+
   // Active stage player state
   const [activeStage, setActiveStage] = useState<Stage | null>(null);
   const [mode, setMode] = useState<"study" | "quiz" | "complete">("study");
@@ -326,6 +332,14 @@ export const RussianLearningPage = () => {
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [answerChecked, setAnswerChecked] = useState(false);
+
+  const hasValidSession = () => {
+    return Boolean(
+      localStorage.getItem("currentUser") ||
+        sessionStorage.getItem("currentUser") ||
+        localStorage.getItem("russian_learning_auth")
+    );
+  };
 
   useEffect(() => {
     localStorage.setItem(
@@ -344,13 +358,14 @@ export const RussianLearningPage = () => {
     }
   };
 
-  const isStageUnlocked = (stageId: number) => {
+  const isStageUnlocked = (stageId: number, demoOverride = isDemoMode) => {
     if (stageId === 1) return true;
+    if (demoOverride) return false;
     return completedStages.includes(stageId - 1);
   };
 
-  const openStage = (stage: Stage) => {
-    if (!isStageUnlocked(stage.id)) return;
+  const openStage = (stage: Stage, demoOverride = isDemoMode) => {
+    if (!isStageUnlocked(stage.id, demoOverride)) return;
     setActiveStage(stage);
     setMode("study");
     setVocabIndex(0);
@@ -359,12 +374,40 @@ export const RussianLearningPage = () => {
     setAnswerChecked(false);
   };
 
+  useEffect(() => {
+    const stageParam = searchParams.get("stage");
+    const demoParam = searchParams.get("demo") === "true";
+
+    if (demoParam) {
+      setIsDemoMode(true);
+    }
+
+    if (!hasValidSession() && !demoParam) {
+      navigate("/signin", { replace: true });
+      return;
+    }
+
+    if (stageParam) {
+      const stageId = Number(stageParam);
+      const targetStage = STAGES.find((s) => s.id === stageId);
+      if (
+        targetStage &&
+        (stageId === 1 || (!demoParam && isStageUnlocked(targetStage.id, false)))
+      ) {
+        openStage(targetStage, demoParam);
+        setSearchParams({}, { replace: true });
+      }
+    }
+  }, [searchParams, navigate]);
+
   const handleFinishStage = (stage: Stage) => {
-    if (!completedStages.includes(stage.id)) {
-      setCompletedStages((prev) => [...prev, stage.id]);
-      setXp((prev) => prev + stage.xpReward);
-    } else {
-      setXp((prev) => prev + 10);
+    if (!isDemoMode) {
+      if (!completedStages.includes(stage.id)) {
+        setCompletedStages((prev) => [...prev, stage.id]);
+        setXp((prev) => prev + stage.xpReward);
+      } else {
+        setXp((prev) => prev + 10);
+      }
     }
     setMode("complete");
   };
@@ -420,7 +463,11 @@ export const RussianLearningPage = () => {
               {language === "ru" ? activeStage.titleRu : activeStage.titleEn}
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-[#3ECF8E]/15 text-[#3ECF8E] text-xs font-medium">
-              {mode === "study"
+              {isDemoMode
+                ? language === "ru"
+                  ? "Демо-режим"
+                  : "Demo Mode"
+                : mode === "study"
                 ? t("learn.stepLearn")
                 : mode === "quiz"
                 ? t("learn.stepQuiz")
@@ -629,15 +676,39 @@ export const RussianLearningPage = () => {
                 {t("learn.stageCompleteTitle")}
               </h2>
               <p className="text-white/70 max-w-md mx-auto">
-                {t("learn.stageCompleteDesc")}
+                {isDemoMode
+                  ? language === "ru"
+                    ? "Вы прошли демо-этап! Создайте аккаунт, чтобы открыть этапы 2–5 и сохранить прогресс."
+                    : "You finished the Demo stage! Create an account to unlock Stages 2–5 and save your progress."
+                  : t("learn.stageCompleteDesc")}
               </p>
-              <button
-                type="button"
-                onClick={() => setActiveStage(null)}
-                className="px-8 py-3 rounded-xl bg-[#3ECF8E] hover:bg-[#00684A] text-white font-semibold transition"
-              >
-                {t("learn.backToPath")}
-              </button>
+
+              {isDemoMode ? (
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/signup")}
+                    className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#3ECF8E] hover:bg-[#00684A] text-white font-semibold transition"
+                  >
+                    {language === "ru" ? "Создать аккаунт" : "Create Account"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveStage(null)}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 text-white text-sm font-semibold transition"
+                  >
+                    {t("learn.backToPath")}
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActiveStage(null)}
+                  className="px-8 py-3 rounded-xl bg-[#3ECF8E] hover:bg-[#00684A] text-white font-semibold transition"
+                >
+                  {t("learn.backToPath")}
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -654,7 +725,13 @@ export const RussianLearningPage = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3ECF8E]/15 text-[#3ECF8E] text-xs font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{t("learn.badge")}</span>
+              <span>
+                {isDemoMode
+                  ? language === "ru"
+                    ? "Демо-режим (Этап 1)"
+                    : "Demo Mode (Stage 1)"
+                  : t("learn.badge")}
+              </span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-white">
               {t("learn.title")}
@@ -703,7 +780,7 @@ export const RussianLearningPage = () => {
           <div className="space-y-8 relative">
             {STAGES.map((stage, idx) => {
               const unlocked = isStageUnlocked(stage.id);
-              const completed = completedStages.includes(stage.id);
+              const completed = !isDemoMode && completedStages.includes(stage.id);
               const isCurrent = unlocked && !completed;
               const alignRight = idx % 2 === 1;
 
@@ -774,7 +851,11 @@ export const RussianLearningPage = () => {
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-xs text-white/40">
                           <Lock className="w-3.5 h-3.5" />
-                          {t("learn.locked")}
+                          {isDemoMode
+                            ? language === "ru"
+                              ? "Доступно после регистрации"
+                              : "Sign up to unlock"
+                            : t("learn.locked")}
                         </span>
                       )}
                     </div>
@@ -786,7 +867,7 @@ export const RussianLearningPage = () => {
         </div>
 
         {/* Reset Progress Footer */}
-        {completedStages.length > 0 && (
+        {!isDemoMode && completedStages.length > 0 && (
           <div className="text-center pt-4">
             <button
               type="button"
