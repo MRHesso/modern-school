@@ -84,19 +84,21 @@ export const HomePage = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link
-              to="/learn"
+              to="/signup"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#3ECF8E] hover:bg-[#00684A] text-white font-semibold transition-all"
             >
-              <span>{t("home.hero.cta.primary")}</span>
+              <span>
+                {language === "ru" ? "Создать аккаунт" : "Create Account"}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
             <Link
-              to="/learn?stage=1"
+              to="/learn?stage=1&demo=true"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold transition-all"
             >
               <Play className="w-4 h-4 text-[#3ECF8E] fill-current" />
-              <span>{t("home.hero.cta.secondary")}</span>
+              <span>{language === "ru" ? "Демо" : "Demo"}</span>
             </Link>
           </div>
 
@@ -105,7 +107,7 @@ export const HomePage = () => {
             {previewStages.map((st) => (
               <Link
                 key={st.num}
-                to={st.id === 1 ? "/learn?stage=1" : "/learn"}
+                to={st.id === 1 ? "/learn?stage=1&demo=true" : "/signup"}
                 className="p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#3ECF8E]/50 transition"
               >
                 <div className="text-xs font-mono text-[#3ECF8E] mb-1">
@@ -163,10 +165,12 @@ export const HomePage = () => {
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/learn"
+              to="/signup"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#3ECF8E] hover:bg-[#00684A] text-white font-semibold transition"
             >
-              <span>{t("home.cta.button")}</span>
+              <span>
+                {language === "ru" ? "Создать аккаунт" : "Create Account"}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
